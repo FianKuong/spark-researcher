@@ -321,7 +321,7 @@ def _neighborhood_suggestions(
                 )
             )
             reasons.append(
-                f"Explore the numeric neighborhood around {name}={anchor['value']} within the declared range {spec.value_range[0]}..{spec.value_range[1]}."
+                f"Probe `{name}` moving from {anchor['value']} to {neighbor_value} within the declared range {spec.value_range[0]}..{spec.value_range[1]}."
             )
     return suggestions, reasons
 

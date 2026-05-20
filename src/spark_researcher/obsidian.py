@@ -312,25 +312,27 @@ def render_research_signals(packet: dict) -> str:
         lines.append("No research or citation signals yet.")
         return "\n".join(lines)
     for item in recent:
+        # `None` skips a conditional field; literal "" is an intentional
+        # blank-line separator and must survive the final filter.
         lines.extend(
             [
                 f"## {item.get('signal', 'signal')}",
                 "",
                 f"- created_at: `{item.get('created_at', 'n/a')}`",
                 f"- trace_id: `{item.get('trace_id', 'n/a')}`",
-                f"- research_query: `{item.get('research_query', 'n/a')}`" if item.get("research_query") else "",
-                f"- selected: `{item.get('selected', 'n/a')}`" if item.get("selected") else "",
-                f"- decision: `{item.get('decision', 'n/a')}`" if item.get("decision") else "",
-                f"- selected_packet_ids: `{', '.join(item.get('selected_packet_ids', [])) or 'none'}`" if "selected_packet_ids" in item else "",
-                f"- packet_stability: `{item.get('packet_stability', 'n/a')}`" if item.get("packet_stability") else "",
-                f"- belief_mix: durable={item.get('durable_belief_count', 0)}, provisional={item.get('provisional_belief_count', 0)}, contradictions={item.get('contradiction_count', 0)}" if "durable_belief_count" in item else "",
-                f"- issue_count: `{item.get('issue_count', 'n/a')}`" if "issue_count" in item else "",
-                f"- top_issue: {item.get('top_issue')}" if item.get("top_issue") else "",
-                f"- best_next_question: {item.get('best_next_question')}" if item.get("best_next_question") else "",
-                f"- implicated_failure_surface: `{item.get('implicated_failure_surface', 'n/a')}`" if item.get("implicated_failure_surface") else "",
-                f"- used_note_ids: `{', '.join(item.get('used_note_ids', [])) or 'none'}`" if "used_note_ids" in item else "",
-                f"- relevant_note_ids: `{', '.join(item.get('relevant_note_ids', [])) or 'none'}`" if "relevant_note_ids" in item else "",
-                f"- mismatch: `{item.get('mismatch')}`" if "mismatch" in item else "",
+                f"- research_query: `{item.get('research_query', 'n/a')}`" if item.get("research_query") else None,
+                f"- selected: `{item.get('selected', 'n/a')}`" if item.get("selected") else None,
+                f"- decision: `{item.get('decision', 'n/a')}`" if item.get("decision") else None,
+                f"- selected_packet_ids: `{', '.join(item.get('selected_packet_ids', [])) or 'none'}`" if "selected_packet_ids" in item else None,
+                f"- packet_stability: `{item.get('packet_stability', 'n/a')}`" if item.get("packet_stability") else None,
+                f"- belief_mix: durable={item.get('durable_belief_count', 0)}, provisional={item.get('provisional_belief_count', 0)}, contradictions={item.get('contradiction_count', 0)}" if "durable_belief_count" in item else None,
+                f"- issue_count: `{item.get('issue_count', 'n/a')}`" if "issue_count" in item else None,
+                f"- top_issue: {item.get('top_issue')}" if item.get("top_issue") else None,
+                f"- best_next_question: {item.get('best_next_question')}" if item.get("best_next_question") else None,
+                f"- implicated_failure_surface: `{item.get('implicated_failure_surface', 'n/a')}`" if item.get("implicated_failure_surface") else None,
+                f"- used_note_ids: `{', '.join(item.get('used_note_ids', [])) or 'none'}`" if "used_note_ids" in item else None,
+                f"- relevant_note_ids: `{', '.join(item.get('relevant_note_ids', [])) or 'none'}`" if "relevant_note_ids" in item else None,
+                f"- mismatch: `{item.get('mismatch')}`" if "mismatch" in item else None,
                 "",
             ]
         )
@@ -351,7 +353,7 @@ def render_research_signals(packet: dict) -> str:
                 if url:
                     lines.append(f"  - url: `{url}`")
             lines.append("")
-    return "\n".join(line for line in lines if line != "")
+    return "\n".join(line for line in lines if line is not None)
 
 
 def build_vault(repo_root: Path, runtime_root: Path, config: ProjectConfig, *, config_path: Path | None = None) -> dict[str, object]:
